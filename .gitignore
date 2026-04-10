@@ -1,0 +1,12 @@
+# IntelliJの設定
+.idea/
+*.iml
+
+# Javaのビルド生成物
+out/
+gen/
+*.class
+
+# Maven/Gradleを使っている場合
+target/
+build/

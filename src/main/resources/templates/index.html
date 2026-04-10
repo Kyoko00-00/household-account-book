@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マイ家計簿</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>家計簿アプリ</h1>
+
+    <form th:action="@{/add}" th:object="${newEntry}" method="post">
+        <input type="date" th:field="*{date}">    <input type="text" th:field="*{item}">
+        <input type="number" th:field="*{amount}">
+        <button type="submit">登録</button>
+    </form>
+
+    <table class="history-table">
+        <thead>
+        <tr>
+            <th>日付</th>
+            <th>項目</th>
+            <th>金額</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry : ${list}">
+            <td th:text="${entry.date}">日付</td>
+            <td th:text="${entry.item}">項目</td>
+            <td th:text="${entry.amount + '円'}">金額</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
